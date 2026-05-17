@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Ball</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            width: 300px;
+            text-align: center;
+            border: 2px solid #ccc;
+            border-radius: 15px;
+            padding: 20px;
+            background-color: #fff;
+            transition: background-color 0.3s ease; /* Smooth background transition */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #000;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        .button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .ball {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: red; /* Default for odd */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="container" class="container">
+        <div class="button-container">
+            <div class="button" onclick="updateNumber('+')">+</div>
+            <div class="button" onclick="updateNumber('-')">-</div>
+        </div>
+        <div id="ball" class="ball">0</div>
+    </div>
+
+    <script>
+        let number = 0;
+
+        // Function to check if a number is prime
+        function isPrime(num) {
+            if (num < 2) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        // Function to update the number and styles
+        function updateNumber(action) {
+            const ball = document.getElementById('ball');
+            const container = document.getElementById('container');
+            
+            if (action === '+') {
+                number++;
+            } else if (action === '-') {
+                number--;
+            }
+
+            // Update the displayed number
+            ball.textContent = number;
+
+            // Update the ball's color
+            if (number % 2 === 0) {
+                ball.style.backgroundColor = 'green';
+            } else {
+                ball.style.backgroundColor = 'red';
+            }
+
+            // Update the container's background color
+            if (isPrime(number)) {
+                container.style.backgroundColor = 'blue';
+            } else {
+                container.style.backgroundColor = '#fff';
+            }
+        }
+    </script>
+</body>
+</html>

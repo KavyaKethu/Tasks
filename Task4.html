@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Matching Game</title>
+    
+    <style>
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            border: 2px solid black;
+            padding: 20px;
+            width: 300px;
+        }
+        input {
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Matching Number</h1>
+        <h3>Type a number 0-10</h3>
+        <input type="number" id="userInput" min="0" max="10" />
+        <br />
+        <button onclick="checkNumber()">Play</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function checkNumber() {
+            // Generate a random number between 0 and 10
+            const randomNumber = Math.floor(Math.random() * 11);
+            const userNumber = parseInt(document.getElementById('userInput').value);
+            const resultDiv = document.getElementById('result');
+
+            // Check if the numbers match
+            if (userNumber === randomNumber) {
+                resultDiv.textContent = "Congrats! The number is matched.";
+                resultDiv.style.color = "green";
+            } else {
+                resultDiv.textContent = "Better Luck Next Time! The correct number was ${randomNumber}.";
+                resultDiv.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

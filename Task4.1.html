@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Matching Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+        .result {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Number Matching Game</h1>
+    <p>Type a number between 0 and 10:</p>
+    <input type="number" id="userInput" min="0" max="10" />
+    <button onclick="playGame()">Play</button>
+    <div class="result" id="result"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

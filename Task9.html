@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Waste Segregation Survey</title>
+</head>
+<body>
+    <h1>Survey: Waste Segregation</h1>
+    <p>Please fill out the survey to help promote waste segregation for a cleaner environment.</p>
+
+    <form action="submit-survey" method="post">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+
+        <label for="householdSize">Household Size:</label><br>
+        <input type="number" id="householdSize" name="householdSize" placeholder="Enter number of people" required><br><br>
+
+        <label>Do you use separate dustbins for dry and wet garbage?</label><br>
+        <input type="radio" id="yes" name="segregation" value="Yes" required>
+        <label for="yes">Yes</label><br>
+        <input type="radio" id="no" name="segregation" value="No">
+        <label for="no">No</label><br><br>
+
+        <label for="comments">Any comments or suggestions:</label><br>
+        <textarea id="comments" name="comments" placeholder="Write your comments here..." rows="4" cols="50"></textarea><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

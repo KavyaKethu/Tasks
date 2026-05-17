@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            width: 300px;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 15px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .display-box {
+            width: 100%;
+            height: 150px;
+            border: 2px solid #000;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .color-box {
+            width: 80px;
+            height: 40px;
+            border: 2px solid #000;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .color-blue { background-color: blue; }
+        .color-red { background-color: red; }
+        .color-green { background-color: limegreen; }
+        .color-yellow { background-color: yellow; }
+        .color-pink { background-color: pink; }
+        .color-orange { background-color: orange; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="displayBox" class="display-box"></div>
+        <div class="color-grid">
+            <div class="color-box color-blue" onclick="changeColor('blue')"></div>
+            <div class="color-box color-red" onclick="changeColor('red')"></div>
+            <div class="color-box color-green" onclick="changeColor('limegreen')"></div>
+            <div class="color-box color-yellow" onclick="changeColor('yellow')"></div>
+            <div class="color-box color-pink" onclick="changeColor('pink')"></div>
+            <div class="color-box color-orange" onclick="changeColor('orange')"></div>
+        </div>
+    </div>
+
+    <script>
+        function changeColor(color) {
+            const displayBox = document.getElementById('displayBox');
+            displayBox.style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>

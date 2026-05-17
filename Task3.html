@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MyCart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin: 30px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+        td {
+            font-size: 14px;
+        }
+        .quantity-controls button {
+            padding: 5px 10px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 3px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        .quantity-controls button:hover {
+            background-color: #45a049;
+        }
+        .price-input {
+            width: 70px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 5px;
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h1>MyCart</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+           
+        </tbody>
+    </table>
+
+    <script>
+       
+        const cart = [
+            { id: 1, name: 'Mobile', price: 599, quantity: 0 },
+            { id: 2, name: 'T-shirt', price: 99, quantity: 0 },
+            { id: 3, name: 'Shoes', price: 199, quantity: 0},
+        ];
+
+     
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+
+            cart.forEach(item => {
+                const totalPrice = item.price * item.quantity;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.name}</td>
+                    <td><input type="number" class="price-input" value="${item.price}" onchange="changePrice(${item.id}, this.value)" />$</td>
+                    <td class="quantity-controls">
+                        <button onclick="changeQuantity(${item.id}, -1)">-</button>
+                        ${item.quantity}
+                        <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                    </td>
+                    <td>${totalPrice}$</td>
+                `;
+                cartItems.appendChild(row);
+            });
+        }
+
+        function changeQuantity(id, delta) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity = Math.max(0, item.quantity + delta);
+                updateCart();
+            }
+        }
+
+ 
+        function changePrice(id, newPrice) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.price = parseFloat(newPrice) || 0; 
+                updateCart();
+            }
+        }
+
+   
+        updateCart();
+    </script>
+</body>
+</html>
